@@ -15,7 +15,7 @@
     "eslint": "^9.35.0",
     "eslint-config-oclif": "^6.0.102",
     "globals": "^16.4.0",
-    "globby": "^14.0.0"
+    "globby": "^17.0.0"
   },
   "engines": {
     "node": ">=22.12.0"
