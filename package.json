@@ -5,7 +5,7 @@
   "author": "Tim Bernhard @GenieTim",
   "bugs": "https://github.com/GenieTim/OneNoteExporter/issues",
   "dependencies": {
-    "cheerio": "^1.0.0-rc.12",
+    "cheerio": "^1.2.0",
     "cli-ux": "^6.0.9",
     "msal": "^1.4.18",
     "puppeteer": "^24.19.0"
