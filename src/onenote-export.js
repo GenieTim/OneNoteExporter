@@ -124,7 +124,6 @@ class OneNoteDiaryExport {
     if (!this.isOneNoteId(sectionId)) {
       const sections = await this.searchSectionIdsFromOneNote(noteBookId, sectionId);
       // Optinionated: choose first result
-      // eslint-disable-next-line prefer-destructuring
       sectionId = sections[0];
     }
     const pages = await this.msApi.makeGetRequest(`${this.serviceRootUrl}sections/${sectionId}/pages`);
@@ -216,7 +215,7 @@ class OneNoteDiaryExport {
     } catch (ex) {
       try {
         console.error(ex);
-      } catch (e) {
+      } catch {
         // Do nothing?!?
       }
     }
