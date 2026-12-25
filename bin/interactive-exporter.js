@@ -257,7 +257,7 @@ Examples:
           return frame;
         }
       }
-    } catch (error) {
+    } catch {
       this.logger.debug('No iframe detected, using main page context');
     }
     
@@ -344,11 +344,13 @@ Examples:
 
   /**
    * Set up the browser
+   * @param {object} launchOptions puppeteer launch options overriding the defaults
    */
-  async initializeBrowser() {
+  async initializeBrowser(launchOptions = {}) {
     this.browser = await puppeteer.launch({
       headless: false,
-      userDataDir: './user_data'
+      userDataDir: './user_data',
+      ...launchOptions
     });
     await this.openNewPage();
   }
@@ -397,17 +399,6 @@ Examples:
   }
 }
 
-// Handle process termination gracefully
-process.on('SIGINT', async () => {
-  console.log('\nReceived SIGINT. Gracefully shutting down...');
-  process.exit(EXIT_SUCCESS);
-});
-
-process.on('unhandledRejection', (reason, promise) => {
-  console.error('Unhandled Rejection at:', promise, 'reason:', reason);
-  process.exit(1);
-});
-
 /**
  * Main execution function
  */
@@ -423,4 +414,19 @@ async function main() {
   }
 }
 
-main();
+if (require.main === module) {
+  // Handle process termination gracefully
+  process.on('SIGINT', async () => {
+    console.log('\nReceived SIGINT. Gracefully shutting down...');
+    process.exit(EXIT_SUCCESS);
+  });
+
+  process.on('unhandledRejection', (reason, promise) => {
+    console.error('Unhandled Rejection at:', promise, 'reason:', reason);
+    process.exit(1);
+  });
+
+  main();
+}
+
+module.exports = InteractiveExporter;

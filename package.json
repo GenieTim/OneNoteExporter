@@ -11,12 +11,14 @@
     "puppeteer": "^24.19.0"
   },
   "devDependencies": {
+    "@eslint/js": "^9.35.0",
     "eslint": "^9.35.0",
     "eslint-config-oclif": "^6.0.102",
+    "globals": "^16.4.0",
     "globby": "^14.0.0"
   },
   "engines": {
-    "node": ">=8.0.0"
+    "node": ">=22.12.0"
   },
   "files": [
     "/src",
@@ -31,6 +33,8 @@
   "repository": "GenieTim/OneNoteExporter",
   "scripts": {
     "compile": "browserify src/form-handler.js > src/onenote-export.bundle.js",
-    "fix-cs": "eslint --fix ./bin; eslint --fix ./src"
+    "fix-cs": "eslint --fix .",
+    "lint": "eslint .",
+    "test": "node --test"
   }
 }
